@@ -1,0 +1,1082 @@
+[
+  {
+    "index": 0,
+    "cropId": "rice",
+    "cropCommonName": "Rice",
+    "conditionId": "rice_blast",
+    "conditionName": "Rice Blast",
+    "category": "Fungal",
+    "folderKey": "rice/rice_blast"
+  },
+  {
+    "index": 1,
+    "cropId": "rice",
+    "cropCommonName": "Rice",
+    "conditionId": "rice_bacterial_blight",
+    "conditionName": "Bacterial Leaf Blight",
+    "category": "Bacterial",
+    "folderKey": "rice/rice_bacterial_blight"
+  },
+  {
+    "index": 2,
+    "cropId": "rice",
+    "cropCommonName": "Rice",
+    "conditionId": "rice_planthopper",
+    "conditionName": "Brown Planthopper",
+    "category": "Pest",
+    "folderKey": "rice/rice_planthopper"
+  },
+  {
+    "index": 3,
+    "cropId": "rice",
+    "cropCommonName": "Rice",
+    "conditionId": "rice_healthy",
+    "conditionName": "Healthy Rice Foliage",
+    "category": "Healthy",
+    "folderKey": "rice/rice_healthy"
+  },
+  {
+    "index": 4,
+    "cropId": "maize",
+    "cropCommonName": "Maize (Corn)",
+    "conditionId": "maize_fall_armyworm",
+    "conditionName": "Fall Armyworm",
+    "category": "Pest",
+    "folderKey": "maize/maize_fall_armyworm"
+  },
+  {
+    "index": 5,
+    "cropId": "maize",
+    "cropCommonName": "Maize (Corn)",
+    "conditionId": "maize_downy_mildew",
+    "conditionName": "Philippine Corn Downy Mildew",
+    "category": "Fungal",
+    "folderKey": "maize/maize_downy_mildew"
+  },
+  {
+    "index": 6,
+    "cropId": "maize",
+    "cropCommonName": "Maize (Corn)",
+    "conditionId": "maize_nclb",
+    "conditionName": "Northern Corn Leaf Blight",
+    "category": "Fungal",
+    "folderKey": "maize/maize_nclb"
+  },
+  {
+    "index": 7,
+    "cropId": "maize",
+    "cropCommonName": "Maize (Corn)",
+    "conditionId": "maize_healthy",
+    "conditionName": "Healthy Maize Foliage",
+    "category": "Healthy",
+    "folderKey": "maize/maize_healthy"
+  },
+  {
+    "index": 8,
+    "cropId": "cassava",
+    "cropCommonName": "Cassava",
+    "conditionId": "cassava_mosaic",
+    "conditionName": "Sri Lankan / SEA Cassava Mosaic Disease",
+    "category": "Viral",
+    "folderKey": "cassava/cassava_mosaic"
+  },
+  {
+    "index": 9,
+    "cropId": "cassava",
+    "cropCommonName": "Cassava",
+    "conditionId": "cassava_mealybug",
+    "conditionName": "Cassava Mealybug / Green Mite",
+    "category": "Pest",
+    "folderKey": "cassava/cassava_mealybug"
+  },
+  {
+    "index": 10,
+    "cropId": "cassava",
+    "cropCommonName": "Cassava",
+    "conditionId": "cassava_bacterial_blight",
+    "conditionName": "Cassava Bacterial Blight",
+    "category": "Bacterial",
+    "folderKey": "cassava/cassava_bacterial_blight"
+  },
+  {
+    "index": 11,
+    "cropId": "cassava",
+    "cropCommonName": "Cassava",
+    "conditionId": "cassava_healthy",
+    "conditionName": "Healthy Cassava Foliage",
+    "category": "Healthy",
+    "folderKey": "cassava/cassava_healthy"
+  },
+  {
+    "index": 12,
+    "cropId": "sweet_potato",
+    "cropCommonName": "Sweet Potato",
+    "conditionId": "sweet_potato_weevil",
+    "conditionName": "Sweet Potato Weevil",
+    "category": "Pest",
+    "folderKey": "sweet_potato/sweet_potato_weevil"
+  },
+  {
+    "index": 13,
+    "cropId": "sweet_potato",
+    "cropCommonName": "Sweet Potato",
+    "conditionId": "sweet_potato_virus",
+    "conditionName": "Sweet Potato Feathery Mottle Complex",
+    "category": "Viral",
+    "folderKey": "sweet_potato/sweet_potato_virus"
+  },
+  {
+    "index": 14,
+    "cropId": "sweet_potato",
+    "cropCommonName": "Sweet Potato",
+    "conditionId": "sweet_potato_scab",
+    "conditionName": "Sweet Potato Scab / Leaf Spot",
+    "category": "Fungal",
+    "folderKey": "sweet_potato/sweet_potato_scab"
+  },
+  {
+    "index": 15,
+    "cropId": "sweet_potato",
+    "cropCommonName": "Sweet Potato",
+    "conditionId": "sweet_potato_healthy",
+    "conditionName": "Healthy Sweet Potato Vines",
+    "category": "Healthy",
+    "folderKey": "sweet_potato/sweet_potato_healthy"
+  },
+  {
+    "index": 16,
+    "cropId": "sugarcane",
+    "cropCommonName": "Sugarcane",
+    "conditionId": "sugarcane_red_rot",
+    "conditionName": "Sugarcane Red Rot",
+    "category": "Fungal",
+    "folderKey": "sugarcane/sugarcane_red_rot"
+  },
+  {
+    "index": 17,
+    "cropId": "sugarcane",
+    "cropCommonName": "Sugarcane",
+    "conditionId": "sugarcane_white_leaf",
+    "conditionName": "Sugarcane White Leaf Disease",
+    "category": "Bacterial",
+    "folderKey": "sugarcane/sugarcane_white_leaf"
+  },
+  {
+    "index": 18,
+    "cropId": "sugarcane",
+    "cropCommonName": "Sugarcane",
+    "conditionId": "sugarcane_borer",
+    "conditionName": "Sugarcane Stalk & Shoot Borer",
+    "category": "Pest",
+    "folderKey": "sugarcane/sugarcane_borer"
+  },
+  {
+    "index": 19,
+    "cropId": "sugarcane",
+    "cropCommonName": "Sugarcane",
+    "conditionId": "sugarcane_healthy",
+    "conditionName": "Healthy Sugarcane Crop",
+    "category": "Healthy",
+    "folderKey": "sugarcane/sugarcane_healthy"
+  },
+  {
+    "index": 20,
+    "cropId": "coconut",
+    "cropCommonName": "Coconut",
+    "conditionId": "coconut_rhino_beetle",
+    "conditionName": "Coconut Rhinoceros Beetle",
+    "category": "Pest",
+    "folderKey": "coconut/coconut_rhino_beetle"
+  },
+  {
+    "index": 21,
+    "cropId": "coconut",
+    "cropCommonName": "Coconut",
+    "conditionId": "coconut_scale",
+    "conditionName": "Coconut Scale Insect (CSI)",
+    "category": "Pest",
+    "folderKey": "coconut/coconut_scale"
+  },
+  {
+    "index": 22,
+    "cropId": "coconut",
+    "cropCommonName": "Coconut",
+    "conditionId": "coconut_bud_rot",
+    "conditionName": "Coconut Bud Rot",
+    "category": "Fungal",
+    "folderKey": "coconut/coconut_bud_rot"
+  },
+  {
+    "index": 23,
+    "cropId": "coconut",
+    "cropCommonName": "Coconut",
+    "conditionId": "coconut_healthy",
+    "conditionName": "Healthy Coconut Fronds",
+    "category": "Healthy",
+    "folderKey": "coconut/coconut_healthy"
+  },
+  {
+    "index": 24,
+    "cropId": "oil_palm",
+    "cropCommonName": "Oil Palm",
+    "conditionId": "oil_palm_ganoderma",
+    "conditionName": "Basal Stem Rot (Ganoderma)",
+    "category": "Fungal",
+    "folderKey": "oil_palm/oil_palm_ganoderma"
+  },
+  {
+    "index": 25,
+    "cropId": "oil_palm",
+    "cropCommonName": "Oil Palm",
+    "conditionId": "oil_palm_bagworm",
+    "conditionName": "Oil Palm Bagworm",
+    "category": "Pest",
+    "folderKey": "oil_palm/oil_palm_bagworm"
+  },
+  {
+    "index": 26,
+    "cropId": "oil_palm",
+    "cropCommonName": "Oil Palm",
+    "conditionId": "oil_palm_leaf_spot",
+    "conditionName": "Curvularia Seedling Leaf Spot",
+    "category": "Fungal",
+    "folderKey": "oil_palm/oil_palm_leaf_spot"
+  },
+  {
+    "index": 27,
+    "cropId": "oil_palm",
+    "cropCommonName": "Oil Palm",
+    "conditionId": "oil_palm_healthy",
+    "conditionName": "Healthy Oil Palm Canopy",
+    "category": "Healthy",
+    "folderKey": "oil_palm/oil_palm_healthy"
+  },
+  {
+    "index": 28,
+    "cropId": "rubber",
+    "cropCommonName": "Natural Rubber",
+    "conditionId": "rubber_abnormal_leaf_fall",
+    "conditionName": "Abnormal Leaf Fall",
+    "category": "Fungal",
+    "folderKey": "rubber/rubber_abnormal_leaf_fall"
+  },
+  {
+    "index": 29,
+    "cropId": "rubber",
+    "cropCommonName": "Natural Rubber",
+    "conditionId": "rubber_powdery_mildew",
+    "conditionName": "Rubber Powdery Mildew",
+    "category": "Fungal",
+    "folderKey": "rubber/rubber_powdery_mildew"
+  },
+  {
+    "index": 30,
+    "cropId": "rubber",
+    "cropCommonName": "Natural Rubber",
+    "conditionId": "rubber_white_root",
+    "conditionName": "White Root Disease",
+    "category": "Fungal",
+    "folderKey": "rubber/rubber_white_root"
+  },
+  {
+    "index": 31,
+    "cropId": "rubber",
+    "cropCommonName": "Natural Rubber",
+    "conditionId": "rubber_healthy",
+    "conditionName": "Healthy Rubber Canopy",
+    "category": "Healthy",
+    "folderKey": "rubber/rubber_healthy"
+  },
+  {
+    "index": 32,
+    "cropId": "banana",
+    "cropCommonName": "Banana / Plantain",
+    "conditionId": "banana_black_sigatoka",
+    "conditionName": "Black Sigatoka",
+    "category": "Fungal",
+    "folderKey": "banana/banana_black_sigatoka"
+  },
+  {
+    "index": 33,
+    "cropId": "banana",
+    "cropCommonName": "Banana / Plantain",
+    "conditionId": "banana_panama_tr4",
+    "conditionName": "Fusarium Wilt (Panama TR4)",
+    "category": "Fungal",
+    "folderKey": "banana/banana_panama_tr4"
+  },
+  {
+    "index": 34,
+    "cropId": "banana",
+    "cropCommonName": "Banana / Plantain",
+    "conditionId": "banana_weevil",
+    "conditionName": "Banana Corm Weevil",
+    "category": "Pest",
+    "folderKey": "banana/banana_weevil"
+  },
+  {
+    "index": 35,
+    "cropId": "banana",
+    "cropCommonName": "Banana / Plantain",
+    "conditionId": "banana_healthy",
+    "conditionName": "Healthy Banana Canopy",
+    "category": "Healthy",
+    "folderKey": "banana/banana_healthy"
+  },
+  {
+    "index": 36,
+    "cropId": "mango",
+    "cropCommonName": "Mango",
+    "conditionId": "mango_anthracnose",
+    "conditionName": "Mango Anthracnose",
+    "category": "Fungal",
+    "folderKey": "mango/mango_anthracnose"
+  },
+  {
+    "index": 37,
+    "cropId": "mango",
+    "cropCommonName": "Mango",
+    "conditionId": "mango_leafhopper",
+    "conditionName": "Mango Leafhopper",
+    "category": "Pest",
+    "folderKey": "mango/mango_leafhopper"
+  },
+  {
+    "index": 38,
+    "cropId": "mango",
+    "cropCommonName": "Mango",
+    "conditionId": "mango_fruit_fly",
+    "conditionName": "Oriental Fruit Fly",
+    "category": "Pest",
+    "folderKey": "mango/mango_fruit_fly"
+  },
+  {
+    "index": 39,
+    "cropId": "mango",
+    "cropCommonName": "Mango",
+    "conditionId": "mango_healthy",
+    "conditionName": "Healthy Mango Foliage & Fruit",
+    "category": "Healthy",
+    "folderKey": "mango/mango_healthy"
+  },
+  {
+    "index": 40,
+    "cropId": "papaya",
+    "cropCommonName": "Papaya",
+    "conditionId": "papaya_ringspot",
+    "conditionName": "Papaya Ringspot Virus (PRSV)",
+    "category": "Viral",
+    "folderKey": "papaya/papaya_ringspot"
+  },
+  {
+    "index": 41,
+    "cropId": "papaya",
+    "cropCommonName": "Papaya",
+    "conditionId": "papaya_mealybug",
+    "conditionName": "Papaya Mealybug",
+    "category": "Pest",
+    "folderKey": "papaya/papaya_mealybug"
+  },
+  {
+    "index": 42,
+    "cropId": "papaya",
+    "cropCommonName": "Papaya",
+    "conditionId": "papaya_phytophthora",
+    "conditionName": "Phytophthora Root & Fruit Rot",
+    "category": "Fungal",
+    "folderKey": "papaya/papaya_phytophthora"
+  },
+  {
+    "index": 43,
+    "cropId": "papaya",
+    "cropCommonName": "Papaya",
+    "conditionId": "papaya_healthy",
+    "conditionName": "Healthy Papaya Canopy",
+    "category": "Healthy",
+    "folderKey": "papaya/papaya_healthy"
+  },
+  {
+    "index": 44,
+    "cropId": "pineapple",
+    "cropCommonName": "Pineapple",
+    "conditionId": "pineapple_mealybug_wilt",
+    "conditionName": "Mealybug Wilt of Pineapple",
+    "category": "Viral",
+    "folderKey": "pineapple/pineapple_mealybug_wilt"
+  },
+  {
+    "index": 45,
+    "cropId": "pineapple",
+    "cropCommonName": "Pineapple",
+    "conditionId": "pineapple_heart_rot",
+    "conditionName": "Pineapple Heart Rot",
+    "category": "Fungal",
+    "folderKey": "pineapple/pineapple_heart_rot"
+  },
+  {
+    "index": 46,
+    "cropId": "pineapple",
+    "cropCommonName": "Pineapple",
+    "conditionId": "pineapple_fruitlet_rot",
+    "conditionName": "Fruitlet Core Rot / Marbling",
+    "category": "Fungal",
+    "folderKey": "pineapple/pineapple_fruitlet_rot"
+  },
+  {
+    "index": 47,
+    "cropId": "pineapple",
+    "cropCommonName": "Pineapple",
+    "conditionId": "pineapple_healthy",
+    "conditionName": "Healthy Pineapple Rosette",
+    "category": "Healthy",
+    "folderKey": "pineapple/pineapple_healthy"
+  },
+  {
+    "index": 48,
+    "cropId": "durian",
+    "cropCommonName": "Durian",
+    "conditionId": "durian_patch_canker",
+    "conditionName": "Durian Patch Canker / Stem Rot",
+    "category": "Fungal",
+    "folderKey": "durian/durian_patch_canker"
+  },
+  {
+    "index": 49,
+    "cropId": "durian",
+    "cropCommonName": "Durian",
+    "conditionId": "durian_fruit_borer",
+    "conditionName": "Durian Fruit & Seed Borer",
+    "category": "Pest",
+    "folderKey": "durian/durian_fruit_borer"
+  },
+  {
+    "index": 50,
+    "cropId": "durian",
+    "cropCommonName": "Durian",
+    "conditionId": "durian_psyllid",
+    "conditionName": "Durian Psyllid",
+    "category": "Pest",
+    "folderKey": "durian/durian_psyllid"
+  },
+  {
+    "index": 51,
+    "cropId": "durian",
+    "cropCommonName": "Durian",
+    "conditionId": "durian_healthy",
+    "conditionName": "Healthy Durian Foliage",
+    "category": "Healthy",
+    "folderKey": "durian/durian_healthy"
+  },
+  {
+    "index": 52,
+    "cropId": "coffee",
+    "cropCommonName": "Coffee",
+    "conditionId": "coffee_leaf_rust",
+    "conditionName": "Coffee Leaf Rust",
+    "category": "Fungal",
+    "folderKey": "coffee/coffee_leaf_rust"
+  },
+  {
+    "index": 53,
+    "cropId": "coffee",
+    "cropCommonName": "Coffee",
+    "conditionId": "coffee_berry_borer",
+    "conditionName": "Coffee Berry Borer",
+    "category": "Pest",
+    "folderKey": "coffee/coffee_berry_borer"
+  },
+  {
+    "index": 54,
+    "cropId": "coffee",
+    "cropCommonName": "Coffee",
+    "conditionId": "coffee_cercospora",
+    "conditionName": "Cercospora Brown Eye Spot",
+    "category": "Fungal",
+    "folderKey": "coffee/coffee_cercospora"
+  },
+  {
+    "index": 55,
+    "cropId": "coffee",
+    "cropCommonName": "Coffee",
+    "conditionId": "coffee_healthy",
+    "conditionName": "Healthy Coffee Foliage",
+    "category": "Healthy",
+    "folderKey": "coffee/coffee_healthy"
+  },
+  {
+    "index": 56,
+    "cropId": "cacao",
+    "cropCommonName": "Cacao",
+    "conditionId": "cacao_black_pod",
+    "conditionName": "Black Pod Disease",
+    "category": "Fungal",
+    "folderKey": "cacao/cacao_black_pod"
+  },
+  {
+    "index": 57,
+    "cropId": "cacao",
+    "cropCommonName": "Cacao",
+    "conditionId": "cacao_pod_borer",
+    "conditionName": "Cacao Pod Borer (CPB)",
+    "category": "Pest",
+    "folderKey": "cacao/cacao_pod_borer"
+  },
+  {
+    "index": 58,
+    "cropId": "cacao",
+    "cropCommonName": "Cacao",
+    "conditionId": "cacao_vsd",
+    "conditionName": "Vascular-Streak Dieback (VSD)",
+    "category": "Fungal",
+    "folderKey": "cacao/cacao_vsd"
+  },
+  {
+    "index": 59,
+    "cropId": "cacao",
+    "cropCommonName": "Cacao",
+    "conditionId": "cacao_healthy",
+    "conditionName": "Healthy Cacao Foliage & Pods",
+    "category": "Healthy",
+    "folderKey": "cacao/cacao_healthy"
+  },
+  {
+    "index": 60,
+    "cropId": "black_pepper",
+    "cropCommonName": "Black Pepper",
+    "conditionId": "pepper_foot_rot",
+    "conditionName": "Pepper Foot Rot / Quick Wilt",
+    "category": "Fungal",
+    "folderKey": "black_pepper/pepper_foot_rot"
+  },
+  {
+    "index": 61,
+    "cropId": "black_pepper",
+    "cropCommonName": "Black Pepper",
+    "conditionId": "pepper_pollu_beetle",
+    "conditionName": "Pepper Pollu Beetle / Spike Borer",
+    "category": "Pest",
+    "folderKey": "black_pepper/pepper_pollu_beetle"
+  },
+  {
+    "index": 62,
+    "cropId": "black_pepper",
+    "cropCommonName": "Black Pepper",
+    "conditionId": "pepper_stunt_virus",
+    "conditionName": "Pepper Yellow Mottle / Stunt Disease",
+    "category": "Viral",
+    "folderKey": "black_pepper/pepper_stunt_virus"
+  },
+  {
+    "index": 63,
+    "cropId": "black_pepper",
+    "cropCommonName": "Black Pepper",
+    "conditionId": "pepper_healthy",
+    "conditionName": "Healthy Black Pepper Vine",
+    "category": "Healthy",
+    "folderKey": "black_pepper/pepper_healthy"
+  },
+  {
+    "index": 64,
+    "cropId": "chili",
+    "cropCommonName": "Chili Pepper",
+    "conditionId": "chili_anthracnose",
+    "conditionName": "Chili Anthracnose (Fruit Rot)",
+    "category": "Fungal",
+    "folderKey": "chili/chili_anthracnose"
+  },
+  {
+    "index": 65,
+    "cropId": "chili",
+    "cropCommonName": "Chili Pepper",
+    "conditionId": "chili_thrips_curl",
+    "conditionName": "Chili Thrips & Mite Leaf Curl",
+    "category": "Pest",
+    "folderKey": "chili/chili_thrips_curl"
+  },
+  {
+    "index": 66,
+    "cropId": "chili",
+    "cropCommonName": "Chili Pepper",
+    "conditionId": "chili_bacterial_wilt",
+    "conditionName": "Bacterial Wilt",
+    "category": "Bacterial",
+    "folderKey": "chili/chili_bacterial_wilt"
+  },
+  {
+    "index": 67,
+    "cropId": "chili",
+    "cropCommonName": "Chili Pepper",
+    "conditionId": "chili_healthy",
+    "conditionName": "Healthy Chili Canopy",
+    "category": "Healthy",
+    "folderKey": "chili/chili_healthy"
+  },
+  {
+    "index": 68,
+    "cropId": "tomato",
+    "cropCommonName": "Tomato",
+    "conditionId": "tomato_early_blight",
+    "conditionName": "Tomato Early Blight",
+    "category": "Fungal",
+    "folderKey": "tomato/tomato_early_blight"
+  },
+  {
+    "index": 69,
+    "cropId": "tomato",
+    "cropCommonName": "Tomato",
+    "conditionId": "tomato_late_blight",
+    "conditionName": "Tomato Late Blight",
+    "category": "Fungal",
+    "folderKey": "tomato/tomato_late_blight"
+  },
+  {
+    "index": 70,
+    "cropId": "tomato",
+    "cropCommonName": "Tomato",
+    "conditionId": "tomato_tylcv",
+    "conditionName": "Tomato Yellow Leaf Curl Virus",
+    "category": "Viral",
+    "folderKey": "tomato/tomato_tylcv"
+  },
+  {
+    "index": 71,
+    "cropId": "tomato",
+    "cropCommonName": "Tomato",
+    "conditionId": "tomato_healthy",
+    "conditionName": "Healthy Tomato Foliage",
+    "category": "Healthy",
+    "folderKey": "tomato/tomato_healthy"
+  },
+  {
+    "index": 72,
+    "cropId": "eggplant",
+    "cropCommonName": "Eggplant (Brinjal)",
+    "conditionId": "eggplant_fsb",
+    "conditionName": "Eggplant Fruit & Shoot Borer",
+    "category": "Pest",
+    "folderKey": "eggplant/eggplant_fsb"
+  },
+  {
+    "index": 73,
+    "cropId": "eggplant",
+    "cropCommonName": "Eggplant (Brinjal)",
+    "conditionId": "eggplant_bacterial_wilt",
+    "conditionName": "Sudden Wilt of Eggplant",
+    "category": "Bacterial",
+    "folderKey": "eggplant/eggplant_bacterial_wilt"
+  },
+  {
+    "index": 74,
+    "cropId": "eggplant",
+    "cropCommonName": "Eggplant (Brinjal)",
+    "conditionId": "eggplant_phomopsis",
+    "conditionName": "Leaf Spot & Soft Fruit Rot",
+    "category": "Fungal",
+    "folderKey": "eggplant/eggplant_phomopsis"
+  },
+  {
+    "index": 75,
+    "cropId": "eggplant",
+    "cropCommonName": "Eggplant (Brinjal)",
+    "conditionId": "eggplant_healthy",
+    "conditionName": "Healthy Eggplant",
+    "category": "Healthy",
+    "folderKey": "eggplant/eggplant_healthy"
+  },
+  {
+    "index": 76,
+    "cropId": "okra",
+    "cropCommonName": "Okra (Lady's Finger)",
+    "conditionId": "okra_yvmv",
+    "conditionName": "Okra Yellow Vein Sickness",
+    "category": "Viral",
+    "folderKey": "okra/okra_yvmv"
+  },
+  {
+    "index": 77,
+    "cropId": "okra",
+    "cropCommonName": "Okra (Lady's Finger)",
+    "conditionId": "okra_borer",
+    "conditionName": "Okra Shoot & Pod Worm",
+    "category": "Pest",
+    "folderKey": "okra/okra_borer"
+  },
+  {
+    "index": 78,
+    "cropId": "okra",
+    "cropCommonName": "Okra (Lady's Finger)",
+    "conditionId": "okra_powdery_mildew",
+    "conditionName": "White Powder Mold",
+    "category": "Fungal",
+    "folderKey": "okra/okra_powdery_mildew"
+  },
+  {
+    "index": 79,
+    "cropId": "okra",
+    "cropCommonName": "Okra (Lady's Finger)",
+    "conditionId": "okra_healthy",
+    "conditionName": "Healthy Okra",
+    "category": "Healthy",
+    "folderKey": "okra/okra_healthy"
+  },
+  {
+    "index": 80,
+    "cropId": "yardlong_bean",
+    "cropCommonName": "Yardlong Bean",
+    "conditionId": "yardlong_pod_borer",
+    "conditionName": "Bean Flower & Pod Worm",
+    "category": "Pest",
+    "folderKey": "yardlong_bean/yardlong_pod_borer"
+  },
+  {
+    "index": 81,
+    "cropId": "yardlong_bean",
+    "cropCommonName": "Yardlong Bean",
+    "conditionId": "yardlong_aphid",
+    "conditionName": "Black Bean Bugs (Aphids)",
+    "category": "Pest",
+    "folderKey": "yardlong_bean/yardlong_aphid"
+  },
+  {
+    "index": 82,
+    "cropId": "yardlong_bean",
+    "cropCommonName": "Yardlong Bean",
+    "conditionId": "yardlong_cercospora",
+    "conditionName": "Brown Leaf Spot",
+    "category": "Fungal",
+    "folderKey": "yardlong_bean/yardlong_cercospora"
+  },
+  {
+    "index": 83,
+    "cropId": "yardlong_bean",
+    "cropCommonName": "Yardlong Bean",
+    "conditionId": "yardlong_healthy",
+    "conditionName": "Healthy Yardlong Bean",
+    "category": "Healthy",
+    "folderKey": "yardlong_bean/yardlong_healthy"
+  },
+  {
+    "index": 84,
+    "cropId": "mungbean",
+    "cropCommonName": "Mungbean",
+    "conditionId": "mungbean_mymv",
+    "conditionName": "Mungbean Yellow Mosaic Sickness",
+    "category": "Viral",
+    "folderKey": "mungbean/mungbean_mymv"
+  },
+  {
+    "index": 85,
+    "cropId": "mungbean",
+    "cropCommonName": "Mungbean",
+    "conditionId": "mungbean_powdery_mildew",
+    "conditionName": "White Powder Mold",
+    "category": "Fungal",
+    "folderKey": "mungbean/mungbean_powdery_mildew"
+  },
+  {
+    "index": 86,
+    "cropId": "mungbean",
+    "cropCommonName": "Mungbean",
+    "conditionId": "mungbean_pod_borer",
+    "conditionName": "Pod Worm / Cutworm",
+    "category": "Pest",
+    "folderKey": "mungbean/mungbean_pod_borer"
+  },
+  {
+    "index": 87,
+    "cropId": "mungbean",
+    "cropCommonName": "Mungbean",
+    "conditionId": "mungbean_healthy",
+    "conditionName": "Healthy Mungbean",
+    "category": "Healthy",
+    "folderKey": "mungbean/mungbean_healthy"
+  },
+  {
+    "index": 88,
+    "cropId": "soybean",
+    "cropCommonName": "Soybean",
+    "conditionId": "soybean_rust",
+    "conditionName": "Soybean Rust",
+    "category": "Fungal",
+    "folderKey": "soybean/soybean_rust"
+  },
+  {
+    "index": 89,
+    "cropId": "soybean",
+    "cropCommonName": "Soybean",
+    "conditionId": "soybean_frogeye",
+    "conditionName": "Frogeye Leaf Spot",
+    "category": "Fungal",
+    "folderKey": "soybean/soybean_frogeye"
+  },
+  {
+    "index": 90,
+    "cropId": "soybean",
+    "cropCommonName": "Soybean",
+    "conditionId": "soybean_pod_sucker",
+    "conditionName": "Aphids & Pod-Sucking Bugs",
+    "category": "Pest",
+    "folderKey": "soybean/soybean_pod_sucker"
+  },
+  {
+    "index": 91,
+    "cropId": "soybean",
+    "cropCommonName": "Soybean",
+    "conditionId": "soybean_healthy",
+    "conditionName": "Healthy Soybean",
+    "category": "Healthy",
+    "folderKey": "soybean/soybean_healthy"
+  },
+  {
+    "index": 92,
+    "cropId": "groundnut",
+    "cropCommonName": "Groundnut (Peanut)",
+    "conditionId": "groundnut_leaf_spot",
+    "conditionName": "Peanut Leaf Spot (Tikka)",
+    "category": "Fungal",
+    "folderKey": "groundnut/groundnut_leaf_spot"
+  },
+  {
+    "index": 93,
+    "cropId": "groundnut",
+    "cropCommonName": "Groundnut (Peanut)",
+    "conditionId": "groundnut_rosette",
+    "conditionName": "Stunted Yellow Peanut Sickness",
+    "category": "Viral",
+    "folderKey": "groundnut/groundnut_rosette"
+  },
+  {
+    "index": 94,
+    "cropId": "groundnut",
+    "cropCommonName": "Groundnut (Peanut)",
+    "conditionId": "groundnut_rust",
+    "conditionName": "Peanut Rust",
+    "category": "Fungal",
+    "folderKey": "groundnut/groundnut_rust"
+  },
+  {
+    "index": 95,
+    "cropId": "groundnut",
+    "cropCommonName": "Groundnut (Peanut)",
+    "conditionId": "groundnut_healthy",
+    "conditionName": "Healthy Groundnut (Peanut)",
+    "category": "Healthy",
+    "folderKey": "groundnut/groundnut_healthy"
+  },
+  {
+    "index": 96,
+    "cropId": "water_spinach",
+    "cropCommonName": "Water Spinach (Kangkong)",
+    "conditionId": "kangkong_white_rust",
+    "conditionName": "White Blister Rust",
+    "category": "Fungal",
+    "folderKey": "water_spinach/kangkong_white_rust"
+  },
+  {
+    "index": 97,
+    "cropId": "water_spinach",
+    "cropCommonName": "Water Spinach (Kangkong)",
+    "conditionId": "kangkong_leaf_spot",
+    "conditionName": "Brown Leaf Spot",
+    "category": "Fungal",
+    "folderKey": "water_spinach/kangkong_leaf_spot"
+  },
+  {
+    "index": 98,
+    "cropId": "water_spinach",
+    "cropCommonName": "Water Spinach (Kangkong)",
+    "conditionId": "kangkong_cutworm",
+    "conditionName": "Cutworm / Leaf-Eating Worm",
+    "category": "Pest",
+    "folderKey": "water_spinach/kangkong_cutworm"
+  },
+  {
+    "index": 99,
+    "cropId": "water_spinach",
+    "cropCommonName": "Water Spinach (Kangkong)",
+    "conditionId": "kangkong_healthy",
+    "conditionName": "Healthy Water Spinach",
+    "category": "Healthy",
+    "folderKey": "water_spinach/kangkong_healthy"
+  },
+  {
+    "index": 100,
+    "cropId": "cashew",
+    "cropCommonName": "Cashew",
+    "conditionId": "cashew_anthracnose",
+    "conditionName": "Cashew Blossom & Nut Blight",
+    "category": "Fungal",
+    "folderKey": "cashew/cashew_anthracnose"
+  },
+  {
+    "index": 101,
+    "cropId": "cashew",
+    "cropCommonName": "Cashew",
+    "conditionId": "cashew_tea_mosquito_bug",
+    "conditionName": "Tea Mosquito Bug (Shoot Scorch)",
+    "category": "Pest",
+    "folderKey": "cashew/cashew_tea_mosquito_bug"
+  },
+  {
+    "index": 102,
+    "cropId": "cashew",
+    "cropCommonName": "Cashew",
+    "conditionId": "cashew_stem_borer",
+    "conditionName": "Cashew Trunk & Root Worm",
+    "category": "Pest",
+    "folderKey": "cashew/cashew_stem_borer"
+  },
+  {
+    "index": 103,
+    "cropId": "cashew",
+    "cropCommonName": "Cashew",
+    "conditionId": "cashew_healthy",
+    "conditionName": "Healthy Cashew",
+    "category": "Healthy",
+    "folderKey": "cashew/cashew_healthy"
+  },
+  {
+    "index": 104,
+    "cropId": "shallot",
+    "cropCommonName": "Shallot / Red Onion",
+    "conditionId": "shallot_purple_blotch",
+    "conditionName": "Purple Blotch Leaf Spot",
+    "category": "Fungal",
+    "folderKey": "shallot/shallot_purple_blotch"
+  },
+  {
+    "index": 105,
+    "cropId": "shallot",
+    "cropCommonName": "Shallot / Red Onion",
+    "conditionId": "shallot_thrips",
+    "conditionName": "Onion Thrips (Silver Streaks)",
+    "category": "Pest",
+    "folderKey": "shallot/shallot_thrips"
+  },
+  {
+    "index": 106,
+    "cropId": "shallot",
+    "cropCommonName": "Shallot / Red Onion",
+    "conditionId": "shallot_basal_rot",
+    "conditionName": "Bulb Base Rot",
+    "category": "Fungal",
+    "folderKey": "shallot/shallot_basal_rot"
+  },
+  {
+    "index": 107,
+    "cropId": "shallot",
+    "cropCommonName": "Shallot / Red Onion",
+    "conditionId": "shallot_healthy",
+    "conditionName": "Healthy Shallot / Red Onion",
+    "category": "Healthy",
+    "folderKey": "shallot/shallot_healthy"
+  },
+  {
+    "index": 108,
+    "cropId": "bitter_gourd",
+    "cropCommonName": "Bitter Gourd (Ampalaya)",
+    "conditionId": "bitter_gourd_fruit_fly",
+    "conditionName": "Fruit Fly Sting & Maggot Rot",
+    "category": "Pest",
+    "folderKey": "bitter_gourd/bitter_gourd_fruit_fly"
+  },
+  {
+    "index": 109,
+    "cropId": "bitter_gourd",
+    "cropCommonName": "Bitter Gourd (Ampalaya)",
+    "conditionId": "bitter_gourd_downy_mildew",
+    "conditionName": "Yellow Leaf Mold (Downy Mildew)",
+    "category": "Fungal",
+    "folderKey": "bitter_gourd/bitter_gourd_downy_mildew"
+  },
+  {
+    "index": 110,
+    "cropId": "bitter_gourd",
+    "cropCommonName": "Bitter Gourd (Ampalaya)",
+    "conditionId": "bitter_gourd_mosaic",
+    "conditionName": "Curled Little-Leaf Sickness (Namamarako)",
+    "category": "Viral",
+    "folderKey": "bitter_gourd/bitter_gourd_mosaic"
+  },
+  {
+    "index": 111,
+    "cropId": "bitter_gourd",
+    "cropCommonName": "Bitter Gourd (Ampalaya)",
+    "conditionId": "bitter_gourd_healthy",
+    "conditionName": "Healthy Bitter Gourd",
+    "category": "Healthy",
+    "folderKey": "bitter_gourd/bitter_gourd_healthy"
+  },
+  {
+    "index": 112,
+    "cropId": "calamansi",
+    "cropCommonName": "Calamansi / Tropical Lime",
+    "conditionId": "calamansi_canker",
+    "conditionName": "Citrus Scab Spots (Canker)",
+    "category": "Bacterial",
+    "folderKey": "calamansi/calamansi_canker"
+  },
+  {
+    "index": 113,
+    "cropId": "calamansi",
+    "cropCommonName": "Calamansi / Tropical Lime",
+    "conditionId": "calamansi_hlb",
+    "conditionName": "Citrus Yellow Blotch Sickness (Greening)",
+    "category": "Bacterial",
+    "folderKey": "calamansi/calamansi_hlb"
+  },
+  {
+    "index": 114,
+    "cropId": "calamansi",
+    "cropCommonName": "Calamansi / Tropical Lime",
+    "conditionId": "calamansi_leafminer",
+    "conditionName": "Citrus Leafminer (Curled Young Leaves)",
+    "category": "Pest",
+    "folderKey": "calamansi/calamansi_leafminer"
+  },
+  {
+    "index": 115,
+    "cropId": "calamansi",
+    "cropCommonName": "Calamansi / Tropical Lime",
+    "conditionId": "calamansi_healthy",
+    "conditionName": "Healthy Calamansi / Lime",
+    "category": "Healthy",
+    "folderKey": "calamansi/calamansi_healthy"
+  },
+  {
+    "index": 116,
+    "cropId": "taro",
+    "cropCommonName": "Taro (Gabi)",
+    "conditionId": "taro_leaf_blight",
+    "conditionName": "Taro Leaf Blight",
+    "category": "Fungal",
+    "folderKey": "taro/taro_leaf_blight"
+  },
+  {
+    "index": 117,
+    "cropId": "taro",
+    "cropCommonName": "Taro (Gabi)",
+    "conditionId": "taro_caterpillar",
+    "conditionName": "Taro Hornworm & Armyworm",
+    "category": "Pest",
+    "folderKey": "taro/taro_caterpillar"
+  },
+  {
+    "index": 118,
+    "cropId": "taro",
+    "cropCommonName": "Taro (Gabi)",
+    "conditionId": "taro_dasheen_mosaic",
+    "conditionName": "Feather Yellow Sickness",
+    "category": "Viral",
+    "folderKey": "taro/taro_dasheen_mosaic"
+  },
+  {
+    "index": 119,
+    "cropId": "taro",
+    "cropCommonName": "Taro (Gabi)",
+    "conditionId": "taro_healthy",
+    "conditionName": "Healthy Taro (Gabi)",
+    "category": "Healthy",
+    "folderKey": "taro/taro_healthy"
+  }
+]

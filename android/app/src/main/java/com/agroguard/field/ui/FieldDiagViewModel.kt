@@ -9,6 +9,7 @@ import com.agroguard.field.data.LocalKnowledgeRepository
 import com.agroguard.field.data.PendingCaseDatabase
 import com.agroguard.field.data.deleteCaseCompletelyFromMemory
 import com.agroguard.field.ml.LocalDiagnosticEngine
+import com.agroguard.field.ml.TfliteCropClassifier
 import com.agroguard.field.model.AbioticCondition
 import com.agroguard.field.model.AnalysisDecision
 import com.agroguard.field.model.BoundingBoxNormalized
@@ -48,7 +49,8 @@ sealed class PromptModalState {
 class FieldDiagViewModel(application: Application) : AndroidViewModel(application) {
 
     private val repository = LocalKnowledgeRepository(application)
-    private val engine = LocalDiagnosticEngine(repository)
+    private val tfliteClassifier = TfliteCropClassifier(application, repository)
+    private val engine = LocalDiagnosticEngine(repository, tfliteClassifier)
     private val db = PendingCaseDatabase.getInstance(application)
     private val dao = db.fieldCaseDao()
     private val networkManager = NetworkPriorityManager(application)
@@ -81,6 +83,7 @@ class FieldDiagViewModel(application: Application) : AndroidViewModel(applicatio
 
     override fun onCleared() {
         networkManager.stopListening()
+        engine.close()
         super.onCleared()
     }
 

@@ -10,6 +10,7 @@ import com.agroguard.field.model.CropEntry
 import com.agroguard.field.model.DiagnosisOutput
 import com.agroguard.field.model.FarmerContextInput
 import com.agroguard.field.model.ImageQualityMetrics
+import com.agroguard.field.model.TflitePrediction
 import java.io.ByteArrayOutputStream
 import java.util.UUID
 import kotlin.math.abs
@@ -18,11 +19,19 @@ import kotlin.math.min
 import kotlin.math.roundToInt
 
 class LocalDiagnosticEngine(
-    private val repository: LocalKnowledgeRepository
+    private val repository: LocalKnowledgeRepository,
+    private val tfliteClassifier: TfliteCropClassifier? = null
 ) {
+    fun isTfliteModelActive(): Boolean = tfliteClassifier?.isModelLoaded() == true
+
+    fun close() {
+        tfliteClassifier?.close()
+    }
+
     /**
-     * Crops the captured image to the farmer's bounding box, evaluates lighting & sharpness,
-     * and fuses on-device visual traits with pulldown context across the 30 embedded SEA crops & 9 abiotic causes.
+     * Crops the captured image to the farmer's bounding box, evaluates lighting,
+     * runs on-device TFLite pixel classification when available, and fuses with
+     * optional pulldown context across the 30 embedded SEA crops & 9 abiotic causes.
      */
     fun analyze(
         sourceBitmap: Bitmap,
@@ -43,10 +52,30 @@ class LocalDiagnosticEngine(
             )
         }
 
-        val isOutOfDistribution =
-            demoSampleId == "demo_mystery_leaf" ||
-                quality.anomalousPurpleRatio > 0.045 ||
+        val tfliteTop = if (tfliteClassifier?.isModelLoaded() == true) {
+            tfliteClassifier.classify(roiBitmap, topK = 6)
+        } else {
+            emptyList()
+        }
+        val tfliteActive = tfliteTop.isNotEmpty()
+        val tfliteScoreMap: Map<Pair<String, String>, Float> = tfliteTop.associate {
+            (it.cropId to it.conditionId) to it.confidence
+        }
+        val topTfliteConfidence = tfliteTop.firstOrNull()?.confidence ?: 0f
+        val confidentThreshold = tfliteClassifier?.config?.confidentPixelOnlyThreshold ?: 0.52f
+        val minTfliteThreshold = tfliteClassifier?.config?.minAcceptableThreshold ?: 0.40f
+
+        val isNonFoliageOrOdd =
+            quality.anomalousPurpleRatio > 0.045 ||
                 (quality.greenRatio < 0.09 && quality.yellowRatio < 0.08 && quality.necroticBrownRatio < 0.12)
+
+        val isOutOfDistribution = if (tfliteActive) {
+            demoSampleId == "demo_mystery_leaf" ||
+                (isNonFoliageOrOdd && topTfliteConfidence < confidentThreshold) ||
+                topTfliteConfidence < minTfliteThreshold
+        } else {
+            demoSampleId == "demo_mystery_leaf" || isNonFoliageOrOdd
+        }
 
         val hasExplicitAbioticSignal =
             (context.soilMoisture != "unknown" && context.soilMoisture != "normal") ||
@@ -64,88 +93,111 @@ class LocalDiagnosticEngine(
         }
 
         data class ScoredCandidate(
+            val cropId: String,
             val cropCommonName: String,
             val cropScientificName: String,
+            val conditionId: String,
             val diagnosisName: String,
             val pathogenScientificName: String,
             val category: String,
             val summary: String,
             val recommendations: com.agroguard.field.model.ConditionRecommendation,
-            val probability: Int
+            val probability: Int,
+            val tfliteConfidence: Float
         )
 
         val scored = mutableListOf<ScoredCandidate>()
         for (crop in searchCrops) {
             for (condition in crop.conditions) {
-                var score = 0.25
-                val sig = condition.visualSignature
-                when (sig.dominantTrait) {
-                    "brown_lesion" -> {
-                        if (quality.necroticBrownRatio >= (sig.minNecroticRatio ?: 0.05) && quality.greenRatio > 0.15) score += 0.28
-                        if (quality.yellowRatio >= (sig.minYellowRatio ?: 0.03)) score += 0.07
-                    }
-                    "gray_diamond" -> {
-                        val grayThresh = min(0.015, sig.minGrayWhiteRatio ?: 0.035)
-                        if (quality.grayWhiteRatio >= grayThresh && quality.necroticBrownRatio > 0.04) {
-                            score += 0.31
-                        } else if (quality.necroticBrownRatio >= 0.06 && quality.greenRatio > 0.15) {
-                            score += 0.22
+                val tfliteConf = tfliteScoreMap[crop.id to condition.id] ?: 0f
+                var score = if (tfliteActive) {
+                    // TFLite drives crop+disease recognition purely from pixels
+                    0.12 + (tfliteConf * 0.80)
+                } else {
+                    0.25
+                }
+
+                if (!tfliteActive || tfliteConf < 0.20f) {
+                    val sig = condition.visualSignature
+                    when (sig.dominantTrait) {
+                        "brown_lesion" -> {
+                            if (quality.necroticBrownRatio >= (sig.minNecroticRatio ?: 0.05) && quality.greenRatio > 0.15) score += 0.28
+                            if (quality.yellowRatio >= (sig.minYellowRatio ?: 0.03)) score += 0.07
                         }
-                    }
-                    "chewed_frass" -> {
-                        if (quality.yellowRatio >= 0.045 && quality.necroticBrownRatio >= 0.035 && quality.greenRatio > 0.18) score += 0.28
-                    }
-                    "orange_rust" -> {
-                        if (quality.rustOrangeRatio >= (sig.minRustRatio ?: 0.045)) score += 0.33
-                    }
-                    "yellow_mosaic" -> {
-                        if (quality.yellowRatio >= (sig.minYellowRatio ?: 0.11)) score += 0.28
-                    }
-                    "white_powder" -> {
-                        if (quality.grayWhiteRatio >= (sig.minGrayWhiteRatio ?: 0.07)) score += 0.30
-                    }
-                    "dark_rot" -> {
-                        if (quality.necroticBrownRatio >= (sig.minNecroticRatio ?: 0.10)) score += 0.26
-                    }
-                    "healthy_green" -> {
-                        if (quality.greenRatio > 0.42 && quality.necroticBrownRatio < 0.04 && quality.anomalousPurpleRatio < 0.02) {
-                            score += 0.34
-                        } else {
-                            score -= 0.12
+                        "gray_diamond" -> {
+                            val grayThresh = min(0.015, sig.minGrayWhiteRatio ?: 0.035)
+                            if (quality.grayWhiteRatio >= grayThresh && quality.necroticBrownRatio > 0.04) {
+                                score += 0.31
+                            } else if (quality.necroticBrownRatio >= 0.06 && quality.greenRatio > 0.15) {
+                                score += 0.22
+                            }
+                        }
+                        "chewed_frass" -> {
+                            if (quality.yellowRatio >= 0.045 && quality.necroticBrownRatio >= 0.035 && quality.greenRatio > 0.18) score += 0.28
+                        }
+                        "orange_rust" -> {
+                            if (quality.rustOrangeRatio >= (sig.minRustRatio ?: 0.045)) score += 0.33
+                        }
+                        "yellow_mosaic" -> {
+                            if (quality.yellowRatio >= (sig.minYellowRatio ?: 0.11)) score += 0.28
+                        }
+                        "white_powder" -> {
+                            if (quality.grayWhiteRatio >= (sig.minGrayWhiteRatio ?: 0.07)) score += 0.30
+                        }
+                        "dark_rot" -> {
+                            if (quality.necroticBrownRatio >= (sig.minNecroticRatio ?: 0.10)) score += 0.26
+                        }
+                        "healthy_green" -> {
+                            if (quality.greenRatio > 0.42 && quality.necroticBrownRatio < 0.04 && quality.anomalousPurpleRatio < 0.02) {
+                                score += 0.34
+                            } else {
+                                score -= 0.12
+                            }
                         }
                     }
                 }
 
-                if (context.suspectedCropId == crop.id) score += 0.18
+                if (context.suspectedCropId == crop.id) {
+                    score += if (tfliteActive) 0.10 else 0.18
+                }
                 if (context.plantPart != "unknown") {
                     if (condition.affectedParts.contains(context.plantPart)) score += 0.08 else score -= 0.06
                 }
                 if (context.primarySymptom != "unknown") {
-                    if (condition.symptomTags.contains(context.primarySymptom)) score += 0.16 else score -= 0.08
+                    if (condition.symptomTags.contains(context.primarySymptom)) score += 0.14 else score -= 0.08
                 }
                 if (context.growthStage != "unknown" && condition.growthStages.contains(context.growthStage)) score += 0.04
                 if (context.fieldCondition != "unknown" && condition.weatherTriggers.contains(context.fieldCondition)) score += 0.05
-                if (hasExplicitAbioticSignal && condition.category != "Healthy") score -= 0.14
+                if (hasExplicitAbioticSignal && condition.category != "Healthy") score -= 0.16
                 if (isOutOfDistribution) score -= 0.32
 
-                val pct = max(8, min(95, (score * 100.0).roundToInt()))
+                val pct = max(8, min(97, (score * 100.0).roundToInt()))
                 scored.add(
                     ScoredCandidate(
+                        cropId = crop.id,
                         cropCommonName = crop.commonName,
                         cropScientificName = crop.scientificName,
+                        conditionId = condition.id,
                         diagnosisName = condition.name,
                         pathogenScientificName = condition.scientificName,
                         category = condition.category,
                         summary = condition.summary,
                         recommendations = condition.recommendations,
-                        probability = pct
+                        probability = pct,
+                        tfliteConfidence = tfliteConf
                     )
                 )
             }
         }
 
         // Evaluate Offline Abiotic & Environmental Stress Causes
-        val selectedCrop = crops.firstOrNull { it.id == context.suspectedCropId }
+        val tfliteCropFallback = if (tfliteActive) {
+            val topCropId = tfliteTop.firstOrNull()?.cropId
+            crops.firstOrNull { it.id == topCropId }
+        } else {
+            null
+        }
+        val selectedCrop = crops.firstOrNull { it.id == context.suspectedCropId } ?: tfliteCropFallback
         val abioticCropCommon = selectedCrop?.commonName ?: "Crop Not Selected"
         val abioticCropSci = selectedCrop?.scientificName ?: "Water, Sun, Soil, or Fertilizer Issue"
 
@@ -178,7 +230,7 @@ class LocalDiagnosticEngine(
             }
             if (context.soilMoisture != "unknown" && context.soilMoisture != "normal") {
                 if (abiotic.soilTriggers.contains(context.soilMoisture)) {
-                    score += 0.42
+                    score += 0.44
                     triggerMatches++
                 } else {
                     score -= 0.08
@@ -186,7 +238,7 @@ class LocalDiagnosticEngine(
             }
             if (context.sunlightExposure != "unknown" && context.sunlightExposure != "full_sun") {
                 if (abiotic.sunlightTriggers.contains(context.sunlightExposure)) {
-                    score += 0.46
+                    score += 0.48
                     triggerMatches++
                 } else {
                     score -= 0.06
@@ -194,27 +246,30 @@ class LocalDiagnosticEngine(
             }
             if (context.recentInputs != "unknown" && context.recentInputs != "none") {
                 if (abiotic.inputTriggers.contains(context.recentInputs)) {
-                    score += 0.46
+                    score += 0.48
                     triggerMatches++
                 } else {
                     score -= 0.08
                 }
             }
-            if (triggerMatches > 0 && context.suspectedCropId != "auto") score += 0.12
+            if (triggerMatches > 0 && selectedCrop != null) score += 0.12
             if (isOutOfDistribution) score -= 0.32
 
             if (triggerMatches > 0 || score >= 0.30) {
                 val pct = max(8, min(95, (score * 100.0).roundToInt()))
                 scored.add(
                     ScoredCandidate(
+                        cropId = selectedCrop?.id ?: "general_sea_crop",
                         cropCommonName = abioticCropCommon,
                         cropScientificName = abioticCropSci,
+                        conditionId = abiotic.id,
                         diagnosisName = abiotic.name,
                         pathogenScientificName = abiotic.scientificName,
                         category = abiotic.category,
                         summary = abiotic.summary,
                         recommendations = abiotic.recommendations,
-                        probability = pct
+                        probability = pct,
+                        tfliteConfidence = 0f
                     )
                 )
             }
@@ -224,7 +279,11 @@ class LocalDiagnosticEngine(
         val distinctTop = mutableListOf<ScoredCandidate>()
         val seenNames = mutableSetOf<String>()
         for (cand in sorted) {
-            val key = if (context.suspectedCropId == "auto") cand.diagnosisName.lowercase() else "${cand.cropCommonName}:${cand.diagnosisName}".lowercase()
+            val key = if (context.suspectedCropId == "auto" && !tfliteActive) {
+                cand.diagnosisName.lowercase()
+            } else {
+                "${cand.cropCommonName}:${cand.diagnosisName}".lowercase()
+            }
             if (seenNames.add(key)) {
                 distinctTop.add(cand)
             }
@@ -247,9 +306,12 @@ class LocalDiagnosticEngine(
             )
         }
 
+        val tfliteConfidentPixelMatch = tfliteActive && best.tfliteConfidence >= confidentThreshold
         val isVagueInput =
-            (context.suspectedCropId == "auto" && (best.probability < 70 || margin < 6)) ||
-                best.probability < 60
+            !tfliteConfidentPixelMatch && (
+                (context.suspectedCropId == "auto" && (best.probability < 70 || margin < 6)) ||
+                    best.probability < 60
+                )
 
         if (isVagueInput) {
             val topThree = distinctTop.take(3)

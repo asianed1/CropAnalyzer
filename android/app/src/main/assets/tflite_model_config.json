@@ -1,0 +1,10 @@
+{
+  "modelFileName": "crop_30_asia_v1.tflite",
+  "numCrops": 30,
+  "numClasses": 120,
+  "inputWidth": 224,
+  "inputHeight": 224,
+  "normalization": "zero_to_one",
+  "confidentPixelOnlyThreshold": 0.52,
+  "minAcceptableThreshold": 0.4
+}

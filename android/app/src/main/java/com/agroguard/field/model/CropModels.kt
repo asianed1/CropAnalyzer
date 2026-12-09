@@ -120,3 +120,35 @@ sealed class AnalysisDecision {
         val roiJpegBytes: ByteArray
     ) : AnalysisDecision()
 }
+
+@Serializable
+data class TfliteLabelEntry(
+    val index: Int,
+    val cropId: String,
+    val cropCommonName: String,
+    val conditionId: String,
+    val conditionName: String,
+    val category: String,
+    val folderKey: String
+)
+
+@Serializable
+data class TfliteModelConfig(
+    val modelFileName: String = "crop_30_asia_v1.tflite",
+    val numCrops: Int = 30,
+    val numClasses: Int = 120,
+    val inputWidth: Int = 224,
+    val inputHeight: Int = 224,
+    val normalization: String = "zero_to_one",
+    val confidentPixelOnlyThreshold: Float = 0.52f,
+    val minAcceptableThreshold: Float = 0.40f
+)
+
+data class TflitePrediction(
+    val index: Int,
+    val cropId: String,
+    val conditionId: String,
+    val conditionName: String,
+    val confidence: Float
+)
+
